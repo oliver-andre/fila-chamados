@@ -1,10 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Fila de Chamados</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Olá, GitHub!</h1>
+  <div class="container">
+    <h1>Fila de Chamados</h1>
+
+    <!-- Formulário -->
+    <form id="formChamado">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" required />
+
+      <label for="setor">Setor:</label>
+      <input type="text" id="setor" required />
+
+      <label for="descricao">Descrição do Problema:</label>
+      <textarea id="descricao" required></textarea>
+
+      <button type="submit">Enviar Chamado</button>
+    </form>
+
+    <!-- Mensagem de sucesso -->
+    <p id="mensagemSucesso" style="display:none;">✅ Chamado enviado para o suporte com sucesso!</p>
+
+    <!-- Botão que abre/fecha a seção de "Meus Chamados" -->
+    <div style="text-align: center; margin-top: 20px;">
+      <button id="btnVerChamados" class="btn-secundario">Ver Meus Chamados</button>
+    </div>
+  </div>
+
+  <!-- Seção oculta com a lista de chamados do usuário -->
+  <section id="secaoChamados" style="display: none; margin-top: 30px;">
+    <div class="container">
+      <h2>Meus Chamados</h2>
+      <!-- área onde os cards serão inseridos -->
+      <div id="listaChamados">
+        <ul id="chamadosUsuario"></ul>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button id="fecharChamados" class="btn-secundario">Fechar</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>
